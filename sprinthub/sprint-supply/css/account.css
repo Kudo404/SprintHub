@@ -1,0 +1,28 @@
+.account-page { max-width: 900px; margin: 0 auto; padding: 60px 6% 90px; }
+.account-page h1 { font-size: clamp(40px, 6vw, 68px); line-height: .95; margin: 0 0 28px; }
+.account-tabs { display: flex; gap: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.account-tabs a { padding: 0 0 14px; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .16em; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.account-tabs a.is-active { color: var(--text); border-color: var(--accent); }
+.account-panel[hidden], .account-page[hidden] { display: none; }
+.order-card { padding: 20px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); }
+.order-card-head, .order-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.order-card-head small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.order-card-items { display: grid; gap: 4px; margin: 14px 0; color: var(--muted); font-size: 12px; }
+.order-card-foot { padding-top: 14px; border-top: 1px solid var(--line); }
+.status-badge { padding: 6px 10px; font-size: 8px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; background: rgba(249,115,22,.13); color: var(--accent-strong); }
+.status-shipped { background: rgba(59,130,246,.14); color: #3b82f6; }
+.status-delivered { background: rgba(39,131,75,.15); color: #27834b; }
+.status-cancelled { background: rgba(211,75,50,.14); color: #d34b32; }
+.wish-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 18px; align-items: center; padding: 14px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); }
+.wish-row img { width: 90px; height: 90px; object-fit: cover; background: var(--surface-2); }
+.wish-row h3 { margin: 2px 0 6px; font-size: 16px; }
+.wish-row strong { font-size: 13px; }
+.wish-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 26px; }
+.profile-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); }
+.profile-card h2 { margin: 0 0 18px; font-size: 20px; }
+.profile-card .field { margin-bottom: 14px; }
+.profile-card .button { width: 100%; }
+.profile-meta { color: var(--muted); font-size: 11px; }
+.auth-signout { background: none; border: 0; border-bottom: 1px solid var(--accent); color: var(--text); }
+@media (max-width: 700px) { .profile-grid { grid-template-columns: 1fr; } .wish-row { grid-template-columns: 70px 1fr; } .wish-row img { width: 70px; height: 70px; } .wish-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; } }

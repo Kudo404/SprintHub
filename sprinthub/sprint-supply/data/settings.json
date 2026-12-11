@@ -1,12 +1,13 @@
 {
   "storeName": "Sprint Supply",
   "currency": "PHP",
-  "currencySymbol": "\u20b1",
+  "currencySymbol": "₱",
   "theme": "system",
   "paymentMethods": [
     "COD",
     "GCash",
     "Maya"
   ],
-  "shippingFreeThreshold": 3500
+  "shippingFreeThreshold": 3500,
+  "shippingFee": 150
 }

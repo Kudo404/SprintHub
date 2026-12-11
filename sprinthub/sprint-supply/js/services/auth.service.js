@@ -51,3 +51,46 @@ export function getCurrentUser() {
 
 export function isAuthenticated() { return Boolean(getCurrentUser()); }
 export function logoutUser() { storage.remove(SESSION_KEY); }
+
+export function updateProfile({ fullName }) {
+  const current = getCurrentUser();
+  if (!current) throw new Error("Please sign in again.");
+  const name = String(fullName || "").trim();
+  if (name.length < 2) throw new Error("Enter your full name.");
+  const users = storage.get(USERS_KEY, []).map(user => user.id === current.id ? { ...user, fullName: name } : user);
+  if (!storage.set(USERS_KEY, users)) throw new Error("Could not save your changes in this browser.");
+  return getCurrentUser();
+}
+
+export async function changePassword(currentPassword, newPassword) {
+  const current = getCurrentUser();
+  if (!current) throw new Error("Please sign in again.");
+  const users = storage.get(USERS_KEY, []);
+  const record = users.find(user => user.id === current.id);
+  const candidate = bytesToBase64(await derivePassword(currentPassword, base64ToBytes(record.passwordSalt)));
+  if (candidate !== record.passwordHash) throw new Error("Your current password is incorrect.");
+  if (String(newPassword).length < 8) throw new Error("Use a new password with at least 8 characters.");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await derivePassword(newPassword, salt);
+  const updated = users.map(user => user.id === current.id
+    ? { ...user, passwordSalt: bytesToBase64(salt), passwordHash: bytesToBase64(hash) } : user);
+  if (!storage.set(USERS_KEY, updated)) throw new Error("Could not save your new password in this browser.");
+}
+
+function adminUserId() {
+  const users = storage.get(USERS_KEY, []);
+  if (!users.length) return null;
+  const flagged = users.find(user => user.isAdmin);
+  return (flagged || [...users].sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]).id;
+}
+
+// The first account created in this browser is the store administrator.
+// Browser storage can be edited by anyone using the browser, so this is a convenience gate, not security.
+export function isAdminUser() {
+  const user = getCurrentUser();
+  return Boolean(user) && user.id === adminUserId();
+}
+
+export function getCustomerCount() {
+  return Math.max(0, storage.get(USERS_KEY, []).length - 1);
+}
