@@ -108,10 +108,7 @@ function toggleWishlist(id) {
 }
 
 async function init() {
-  $("#current-year").textContent = new Date().getFullYear();
   updateHeaderCart();
-  const savedTheme = storage.get("theme", "light");
-  applyTheme(savedTheme);
   try {
     allProducts = await getProducts();
     fillSelect("#brand-filter", [...new Set(allProducts.map(p => p.brand))].sort());
@@ -151,14 +148,7 @@ async function init() {
     updateHeaderCart(); renderDrawer();
   });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeDrawer(); });
-  $("#theme-toggle")?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("#menu-toggle")?.addEventListener("click", () => $(".main-nav")?.classList.toggle("is-open"));
   $(".main-nav")?.addEventListener("click", event => { if (event.target.closest("a")) $(".main-nav").classList.remove("is-open"); });
-}
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  storage.set("theme", theme);
-  const button = $("#theme-toggle");
-  if (button) button.textContent = theme === "dark" ? "☾" : "☼";
 }
 init();
