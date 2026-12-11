@@ -1,6 +1,6 @@
 # Sprint Supply
 
-A vanilla HTML, CSS, JavaScript and JSON running-shoe storefront prototype.
+A running-shoe storefront built with vanilla HTML, CSS, JavaScript and JSON.
 
 ## Requirements
 - Visual Studio Code
@@ -26,12 +26,13 @@ Do not open `index.html` directly with `file://`. ES modules and JSON fetch requ
 - Cart drawer and full cart page with quantity/removal controls
 - LocalStorage persistence layer
 - Basic cart count persistence
-- Customer registration and login prototype
+- Customer registration and login
 - Password hashes derived with browser PBKDF2 (not production authentication)
 - Persistent browser login session using LocalStorage
-- Admin dashboard catalog preview
+- Admin dashboard catalog view
+- Shared footer and a Help & Information page (shipping, returns, size guide, contact)
 
-## Important prototype limitations
+## Current limitations
 This is a frontend-only demonstration. Authentication, payment processing, checkout, admin authorization, customer data and inventory are not secure or production-ready. LocalStorage authentication is only a learning/demo flow: users can inspect or modify browser storage, there is no trusted server, and the password hash does not make client-side authentication secure. Do not use real passwords or personal data. Never collect real passwords or payment details in this prototype. A backend and trusted payment provider are required before accepting real orders.
 
 ## Data

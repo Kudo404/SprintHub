@@ -1,0 +1,7 @@
+.info-page { max-width: 780px; margin: 0 auto; padding: 70px 6% 90px; }
+.info-page h1 { font-size: clamp(44px, 7vw, 76px); line-height: .95; margin: 0 0 40px; }
+.info-page section { padding: 28px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.info-page h2 { font-size: 24px; margin: 0 0 12px; }
+.info-page p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.info-page strong { color: var(--text); }
+.info-page table { width: 100%; margin-top: 14px; }

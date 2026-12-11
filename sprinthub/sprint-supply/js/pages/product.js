@@ -1,16 +1,12 @@
 import { getProducts } from "../services/product.service.js";
 import { addToCart, getCartCount } from "../services/cart.service.js";
 import { formatPrice, escapeHTML } from "../core/helpers.js";
-import { storage } from "../core/storage.js";
 const params = new URLSearchParams(location.search);
 const id = params.get("id");
 let selectedSize = "";
 let selectedColor = "";
 let product;
 const container = document.querySelector("#product-detail");
-function applyTheme(theme) { document.documentElement.dataset.theme = theme; storage.set("theme",theme); }
-document.querySelector("#theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-applyTheme(storage.get("theme","light"));
 try {
   const products = await getProducts();
   product = products.find(p=>p.id===id);
@@ -22,7 +18,7 @@ try {
   <p class="detail-description">${escapeHTML(product.description)}</p>
   <span class="option-label">SELECT YOUR US SIZE</span><div class="size-options">${(product.sizes||[]).map(size=>`<button class="size-option ${String(size)===selectedSize?"selected":""}" data-size="${size}">${size}</button>`).join("")}</div>
   <span class="option-label">COLORWAY</span><div class="color-options">${(product.colors||[]).map((color,i)=>`<button class="color-option ${i===0?"selected":""}" data-color="${escapeHTML(color)}">${escapeHTML(color)}</button>`).join("")}</div>
-  <button class="button button-primary detail-add" id="add-detail-cart">ADD TO BAG — ${formatPrice(product.price)} <span>↗</span></button><p class="detail-feedback" id="detail-feedback" aria-live="polite"></p><p class="product-brand">AVAILABLE STOCK: ${Number(product.stock)} PAIRS</p></div>`;
+  <button class="button button-primary detail-add" id="add-detail-cart" ${Number(product.stock)<=0?"disabled":""}>ADD TO BAG — ${formatPrice(product.price)} <span>↗</span></button><p class="detail-feedback" id="detail-feedback" aria-live="polite"></p><p class="product-brand">${Number(product.stock)<=0?"OUT OF STOCK":Number(product.stock)<=8?"ONLY "+Number(product.stock)+" PAIRS LEFT":"IN STOCK"}</p></div>`;
   container.addEventListener("click",event=>{
     const size=event.target.closest("[data-size]"), color=event.target.closest("[data-color]");
     if(size){selectedSize= size.dataset.size;container.querySelectorAll("[data-size]").forEach(b=>b.classList.toggle("selected",b===size));}
