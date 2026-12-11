@@ -19,10 +19,23 @@ export function getOrdersForUser(userId) {
   return getOrders().filter(order => order.userId === userId);
 }
 
-export function updateOrderStatus(id, status) {
+export async function updateOrderStatus(id, status) {
   if (!ORDER_STATUSES.includes(status)) throw new Error("Unknown order status.");
-  const orders = getOrders().map(order => order.id === id ? { ...order, status } : order);
-  if (!storage.set(ORDERS_KEY, orders)) throw new Error("Could not update the order.");
+  const orders = getOrders();
+  const order = orders.find(o => o.id === id);
+  if (!order) throw new Error("Order not found.");
+  if (order.status === status) return;
+  if (order.status === "Cancelled") throw new Error("Cancelled orders cannot be reopened. Ask the customer to place a new order.");
+  if (status === "Cancelled") {
+    // Return the cancelled pairs to inventory.
+    const products = await getProducts();
+    const restocked = products.map(product => {
+      const returned = order.lines.filter(line => line.productId === product.id).reduce((sum, line) => sum + line.quantity, 0);
+      return returned ? { ...product, stock: Number(product.stock) + returned } : product;
+    });
+    if (!(await saveProducts(restocked))) throw new Error("Could not restore stock in this browser.");
+  }
+  if (!storage.set(ORDERS_KEY, orders.map(o => o.id === id ? { ...o, status } : o))) throw new Error("Could not update the order.");
 }
 
 function generateOrderId() {

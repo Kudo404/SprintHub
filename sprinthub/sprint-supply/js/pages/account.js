@@ -7,7 +7,7 @@ import { formatPrice, escapeHTML } from "../core/helpers.js";
 const user = getCurrentUser();
 if (!user) {
   location.replace(`./login.html?next=${encodeURIComponent("./account.html" + location.hash)}`);
-  throw new Error("Redirecting to sign in.");
+  await new Promise(() => {}); // stop here while the browser redirects
 }
 
 const main = document.querySelector("#account-main");

@@ -76,3 +76,21 @@ export async function changePassword(currentPassword, newPassword) {
     ? { ...user, passwordSalt: bytesToBase64(salt), passwordHash: bytesToBase64(hash) } : user);
   if (!storage.set(USERS_KEY, updated)) throw new Error("Could not save your new password in this browser.");
 }
+
+function adminUserId() {
+  const users = storage.get(USERS_KEY, []);
+  if (!users.length) return null;
+  const flagged = users.find(user => user.isAdmin);
+  return (flagged || [...users].sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]).id;
+}
+
+// The first account created in this browser is the store administrator.
+// Browser storage can be edited by anyone using the browser, so this is a convenience gate, not security.
+export function isAdminUser() {
+  const user = getCurrentUser();
+  return Boolean(user) && user.id === adminUserId();
+}
+
+export function getCustomerCount() {
+  return Math.max(0, storage.get(USERS_KEY, []).length - 1);
+}
