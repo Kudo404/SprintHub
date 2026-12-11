@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint Supply | Admin Preview</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="./index.html"><span class="brand-mark">S<span>↗</span></span><span class="brand-copy">SPRINT <b>SUPPLY</b><small>ADMIN PREVIEW</small></span></a>
+    <a class="text-link" href="./index.html">← BACK TO STORE</a>
+  </header>
+  <main class="admin-main">
+    <p class="eyebrow">STORE MANAGEMENT / OVERVIEW</p>
+    <h1>Good day, <em>Admin.</em></h1>
+    <p class="admin-notice">Frontend demonstration only. This dashboard is not secured for real-world administration.</p>
+    <section class="stats-grid">
+      <article class="stat-card"><span>PRODUCTS</span><strong id="admin-products">—</strong><small>In the demo catalog</small></article>
+      <article class="stat-card"><span>ORDERS</span><strong>0</strong><small>Demo orders</small></article>
+      <article class="stat-card"><span>CUSTOMERS</span><strong>0</strong><small>Demo accounts</small></article>
+      <article class="stat-card"><span>REVENUE</span><strong>₱0.00</strong><small>Simulated only</small></article>
+    </section>
+    <section class="admin-panel">
+      <div class="panel-heading"><div><p class="eyebrow">CATALOG</p><h2>Product inventory</h2></div><span class="status-pill">DEMO DATA</span></div>
+      <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>BRAND</th><th>PRICE</th><th>STOCK</th></tr></thead><tbody id="admin-product-list"><tr><td colspan="4">Loading products...</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="./js/admin/dashboard.js"></script>
+</body>
+</html>

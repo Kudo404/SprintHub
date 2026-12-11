@@ -1,0 +1,159 @@
+[
+  {
+    "id": "ss-001",
+    "name": "Air Zoom Tempo",
+    "brand": "Nike",
+    "category": "Road Running",
+    "price": 6895,
+    "stock": 18,
+    "tag": "BEST SELLER",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+    "description": "Responsive cushioning for daily training and faster efforts.",
+    "sizes": [
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  },
+  {
+    "id": "ss-002",
+    "name": "Ultraboost Light",
+    "brand": "Adidas",
+    "category": "Road Running",
+    "price": 7995,
+    "stock": 12,
+    "tag": "COMFORT PICK",
+    "image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85",
+    "description": "Soft, energetic comfort for everyday miles.",
+    "sizes": [
+      6,
+      6.5,
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  },
+  {
+    "id": "ss-003",
+    "name": "Deviate Nitro 2",
+    "brand": "Puma",
+    "category": "Performance",
+    "price": 7495,
+    "stock": 9,
+    "tag": "FAST PICK",
+    "image": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85",
+    "description": "A lively ride designed to help you pick up the pace.",
+    "sizes": [
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11,
+      12
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  },
+  {
+    "id": "ss-004",
+    "name": "Gel-Nimbus 26",
+    "brand": "ASICS",
+    "category": "Road Running",
+    "price": 8995,
+    "stock": 14,
+    "tag": "MAX CUSHION",
+    "image": "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85",
+    "description": "Plush cushioning for long, comfortable runs.",
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  },
+  {
+    "id": "ss-005",
+    "name": "Fresh Foam 1080",
+    "brand": "New Balance",
+    "category": "Road Running",
+    "price": 8295,
+    "stock": 7,
+    "tag": "DAILY MILES",
+    "image": "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=85",
+    "description": "Smooth cushioning built for consistent daily training.",
+    "sizes": [
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  },
+  {
+    "id": "ss-006",
+    "name": "HOVR Sonic 6",
+    "brand": "Under Armour",
+    "category": "Training",
+    "price": 5995,
+    "stock": 21,
+    "tag": "LIGHTWEIGHT",
+    "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85",
+    "description": "Lightweight support for training days and everyday movement.",
+    "sizes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "colors": [
+      "Black / White",
+      "Orange / White",
+      "Cloud Grey"
+    ]
+  }
+]

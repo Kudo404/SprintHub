@@ -1,0 +1,12 @@
+{
+  "storeName": "Sprint Supply",
+  "currency": "PHP",
+  "currencySymbol": "\u20b1",
+  "theme": "system",
+  "paymentMethods": [
+    "COD",
+    "GCash",
+    "Maya"
+  ],
+  "shippingFreeThreshold": 3500
+}

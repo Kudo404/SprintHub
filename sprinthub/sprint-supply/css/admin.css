@@ -1,0 +1,17 @@
+.admin-header { height:78px; padding:0 7%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+.admin-main { max-width:1180px; margin:0 auto; padding:65px 28px; }
+.admin-main h1 { margin:0 0 15px; font-size:clamp(42px,6vw,70px); }
+.admin-notice { display:inline-block; padding:12px 15px; background:rgba(249,115,22,.12); color:var(--accent-strong); font-size:11px; line-height:1.5; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin:35px 0; }
+.stat-card,.admin-panel { background:var(--surface); border:1px solid var(--line); padding:22px; }
+.stat-card span,.stat-card small { display:block; color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.13em; }
+.stat-card strong { display:block; margin:14px 0 7px; font-size:32px; letter-spacing:-.06em; }
+.stat-card small { font-weight:500; letter-spacing:0; }
+.panel-heading { display:flex; justify-content:space-between; align-items:center; }
+.panel-heading h2 { margin:0; font-size:25px; }
+.status-pill { padding:7px 10px; background:rgba(249,115,22,.13); color:var(--accent-strong); font-size:8px; font-weight:900; letter-spacing:.1em; }
+.table-wrap { overflow-x:auto; margin-top:24px; }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+th,td { padding:14px 10px; border-top:1px solid var(--line); }
+th { color:var(--muted); font-size:8px; letter-spacing:.13em; }
+@media(max-width:700px) { .stats-grid { grid-template-columns:repeat(2,1fr); } .admin-header { padding:0 5%; } .admin-main { padding:45px 5%; } }

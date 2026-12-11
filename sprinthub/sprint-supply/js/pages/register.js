@@ -1,0 +1,10 @@
+import { registerUser, loginUser } from "../services/auth.service.js";
+import { storage } from "../core/storage.js";
+const form=document.querySelector("#register-form"), message=document.querySelector("#form-message"), submit=form.querySelector('[type="submit"]');
+function setTheme(theme){document.documentElement.dataset.theme=theme;storage.set("theme",theme)}
+setTheme(storage.get("theme","light"));document.querySelector("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=document.getElementById(button.dataset.togglePassword),visible=input.type==="password";input.type=visible?"text":"password";button.textContent=visible?"HIDE":"SHOW";button.setAttribute("aria-label",visible?"Hide password":"Show password")}));
+form.addEventListener("submit",async event=>{event.preventDefault();message.classList.remove("success");message.textContent="";const fullName=form.fullName.value.trim(),email=form.email.value.trim(),password=form.password.value,confirm=form.confirmPassword.value;
+if(fullName.length<2){message.textContent="Enter your full name.";form.fullName.focus();return}if(!form.email.validity.valid){message.textContent="Enter a valid email address.";form.email.focus();return}if(password.length<8){message.textContent="Use a password with at least 8 characters.";form.password.focus();return}if(password!==confirm){message.textContent="Your passwords do not match.";form.confirmPassword.focus();return}
+submit.disabled=true;submit.textContent="CREATING ACCOUNT...";try{await registerUser({fullName,email,password});await loginUser(email,password);message.classList.add("success");message.textContent="Account created. Welcome to Sprint Supply!";setTimeout(()=>location.href="./index.html",500)}catch(error){message.textContent=error.message||"Could not create account.";submit.disabled=false;submit.innerHTML='CREATE ACCOUNT <span>↗</span>'}
+});

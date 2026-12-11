@@ -1,0 +1,53 @@
+import { storage } from "../core/storage.js";
+
+const USERS_KEY = "users";
+const SESSION_KEY = "auth_session";
+const ITERATIONS = 120000;
+
+function normalizeEmail(email) { return String(email || "").trim().toLowerCase(); }
+function bytesToBase64(bytes) { return btoa(String.fromCharCode(...new Uint8Array(bytes))); }
+function base64ToBytes(value) { return Uint8Array.from(atob(value), char => char.charCodeAt(0)); }
+
+async function derivePassword(password, salt) {
+  if (!crypto?.subtle) throw new Error("Secure browser cryptography is unavailable. Open this site using localhost or HTTPS.");
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: ITERATIONS }, material, 256);
+}
+
+export async function registerUser({ fullName, email, password }) {
+  const users = storage.get(USERS_KEY, []);
+  const normalizedEmail = normalizeEmail(email);
+  if (users.some(user => user.email === normalizedEmail)) throw new Error("An account with this email already exists.");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const passwordHash = await derivePassword(password, salt);
+  const user = {
+    id: crypto.randomUUID(), fullName: String(fullName).trim(), email: normalizedEmail,
+    passwordSalt: bytesToBase64(salt), passwordHash: bytesToBase64(passwordHash),
+    createdAt: new Date().toISOString()
+  };
+  if (!storage.set(USERS_KEY, [...users, user])) throw new Error("Could not save your account in this browser. Check storage settings.");
+  return { id: user.id, fullName: user.fullName, email: user.email };
+}
+
+export async function loginUser(email, password) {
+  const normalizedEmail = normalizeEmail(email);
+  const user = storage.get(USERS_KEY, []).find(item => item.email === normalizedEmail);
+  if (!user) throw new Error("Email or password is incorrect.");
+  const candidate = await derivePassword(password, base64ToBytes(user.passwordSalt));
+  const candidateHash = bytesToBase64(candidate);
+  if (candidateHash !== user.passwordHash) throw new Error("Email or password is incorrect.");
+  const session = { token: crypto.randomUUID(), userId: user.id, signedInAt: new Date().toISOString() };
+  if (!storage.set(SESSION_KEY, session)) throw new Error("Could not keep your session in this browser.");
+  return getCurrentUser();
+}
+
+export function getCurrentUser() {
+  const session = storage.get(SESSION_KEY);
+  if (!session?.userId) return null;
+  const user = storage.get(USERS_KEY, []).find(item => item.id === session.userId);
+  if (!user) { storage.remove(SESSION_KEY); return null; }
+  return { id: user.id, fullName: user.fullName, email: user.email, createdAt: user.createdAt };
+}
+
+export function isAuthenticated() { return Boolean(getCurrentUser()); }
+export function logoutUser() { storage.remove(SESSION_KEY); }

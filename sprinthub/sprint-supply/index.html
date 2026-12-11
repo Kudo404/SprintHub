@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Sprint Supply — running shoes for every pace.">
+  <title>Sprint Supply | Run Faster. Go Further.</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/storefront.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING ON ORDERS OVER ₱3,500 <span>·</span> FIND YOUR NEXT PERSONAL BEST</div>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Sprint Supply home">
+      <span class="brand-mark">S<span>↗</span></span>
+      <span class="brand-copy">SPRINT <b>SUPPLY</b><small>RUN FASTER. GO FURTHER.</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#brands">Brands</a>
+      <a href="#story">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+      <a class="icon-button account-link" href="./login.html" aria-label="Sign in or view account">♙</a>
+      <button class="icon-button cart-button" id="open-cart" aria-label="Open shopping cart">♧ <span class="cart-count" id="cart-count">0</span></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR EVERY MILE</p>
+        <h1>FIND YOUR<br><em>FAST.</em></h1>
+        <p class="hero-description">The right shoes don't just move you forward. They change how far you think you can go.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#shop">SHOP RUNNING SHOES <span>↗</span></a>
+          <a class="text-link" href="#brands">EXPLORE BRANDS <span>→</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-avatars"><span>R</span><span>M</span><span>J</span></div>
+          <p><strong>MADE FOR MOVEMENT</strong><small>Gear up for your next run.</small></p>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stamp">PACE<br>YOUR<br>OWN WAY</div>
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Bold red running shoe">
+        </div>
+        <div class="hero-caption"><span>01 / 06</span><span>THE EVERYDAY RUNNER</span></div>
+        <div class="hero-side-label">SPRINT SUPPLY — PERFORMANCE FOOTWEAR</div>
+      </div>
+      <div class="hero-bottom"><span>01 — PERFORMANCE</span><span>02 — COMFORT</span><span>03 — EVERYDAY MILES</span><span class="scroll-cue">SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="brand-strip" id="brands">
+      <p>FIND YOUR FIT</p>
+      <div class="brand-names"><span>NIKE</span><span>adidas</span><span>PUMA</span><span>ASICS</span><span>NEW BALANCE</span><span>UNDER ARMOUR</span></div>
+    </section>
+
+    <section class="section shop-preview" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE ROTATION</p><h2>READY FOR<br><em>YOUR NEXT RUN.</em></h2></div>
+        <a class="text-link" href="#shop">VIEW ALL SHOES <span>→</span></a>
+      </div>
+      <div class="shop-toolbar">
+        <p>CURATED RUNNING ESSENTIALS <span id="product-total">06 PRODUCTS</span></p>
+        <label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Search shoes or brands..." aria-label="Search products"></label>
+      </div>
+      <div class="filter-bar" aria-label="Product filters">
+        <label>BRAND <select id="brand-filter"><option value="">All brands</option></select></label>
+        <label>TYPE <select id="category-filter"><option value="">All types</option></select></label>
+        <label>SIZE <select id="size-filter"><option value="">Any size</option></select></label>
+        <label>MAX PRICE <select id="price-filter">
+          <option value="">Any price</option><option value="6000">₱6,000</option><option value="7000">₱7,000</option><option value="8000">₱8,000</option><option value="9000">₱9,000</option>
+        </select></label>
+        <label>SORT <select id="sort-filter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+        <button class="clear-filters" id="clear-filters" type="button">CLEAR</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <p class="loading-message">Loading the lineup...</p>
+      </div>
+    </section>
+
+    <section class="feature-band" id="story">
+      <div class="feature-number">SS / 001</div>
+      <div><p class="eyebrow">MORE THAN THE MILES</p><h2>YOUR PACE.<br><em>YOUR PATH.</em></h2></div>
+      <p>From your first 5K to the finish line you've been chasing, find footwear that keeps you moving. Great runs start with a great fit.</p>
+      <a class="button button-light" href="#shop">FIND YOUR PAIR ↗</a>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping bag</h2></div><button class="close-drawer" id="close-cart" aria-label="Close cart">×</button></div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-footer"><div class="drawer-subtotal"><span>SUBTOTAL</span><strong id="drawer-subtotal">₱0.00</strong></div><p>Shipping and discounts calculated at checkout.</p><a class="button button-primary drawer-checkout" href="./cart.html">VIEW CART & CHECKOUT <span>↗</span></a></div>
+  </aside>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="./index.html"><span class="brand-mark">S<span>↗</span></span><span class="brand-copy">SPRINT <b>SUPPLY</b><small>RUN FASTER. GO FURTHER.</small></span></a>
+    <p>Performance footwear for wherever the road takes you.</p>
+    <span>© <span id="current-year"></span> SPRINT SUPPLY. DEMO STORE.</span>
+  </footer>
+  <script type="module" src="./js/core/app.js"></script>
+</body>
+</html>

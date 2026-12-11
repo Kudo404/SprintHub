@@ -1,0 +1,48 @@
+@media (max-width: 900px) {
+  .site-header { padding:0 5%; }
+  .main-nav { gap:20px; }
+  .hero { padding-left:6%; padding-right:6%; grid-template-columns:.9fr 1.1fr; }
+  .hero h1 { font-size:clamp(68px,11vw,105px); }
+  .hero-bottom { left:6%; right:6%; }
+  .brand-strip { padding-left:6%; padding-right:6%; flex-direction:column; align-items:flex-start; }
+  .brand-names { width:100%; flex-wrap:wrap; }
+  .section { padding:80px 6%; }
+  .feature-band { padding:60px 6%; grid-template-columns:.4fr 1fr 1fr; }
+  .feature-band .button { grid-column:2/-1; justify-self:start; }
+}
+@media (max-width: 640px) {
+  .announcement { font-size:7px; letter-spacing:.1em; }
+  .site-header { height:70px; }
+  .brand { min-width:0; }
+  .brand-mark { width:34px; height:34px; }
+  .brand-copy { font-size:12px; }
+  .main-nav { display:none; position:absolute; top:70px; left:0; right:0; padding:20px 6%; background:var(--surface); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+  .main-nav.is-open { display:flex; }
+  .menu-toggle { display:block; }
+  .header-actions { gap:6px; }
+  .icon-button,.menu-toggle { width:34px; height:34px; }
+  .hero { display:flex; flex-direction:column; padding:58px 6% 60px; }
+  .hero-copy { padding-bottom:15px; }
+  .hero h1 { font-size:clamp(76px,19vw,112px); }
+  .hero-description { font-size:13px; }
+  .hero-proof { margin-top:32px; }
+  .hero-visual { min-height:330px; width:100%; }
+  .hero-image-wrap { inset:0 3% 20px 2%; }
+  .hero-stamp { width:82px; height:82px; font-size:8px; }
+  .hero-side-label { right:-12px; }
+  .hero-bottom { bottom:17px; flex-wrap:wrap; gap:12px; font-size:7px; }
+  .hero-bottom .scroll-cue { display:none; }
+  .brand-strip { padding:22px 6%; }
+  .brand-names { gap:16px 22px; font-size:12px; }
+  .section { padding:65px 6%; }
+  .section-heading { align-items:flex-start; flex-direction:column; }
+  .section-heading h2 { font-size:54px; }
+  .shop-toolbar { align-items:stretch; flex-direction:column; margin-top:30px; }
+  .search-box { width:100%; }
+  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 13px; }
+  .product-name { font-size:12px; }
+  .product-price { font-size:12px; }
+  .feature-band { grid-template-columns:1fr; gap:20px; padding:55px 6%; }
+  .feature-band .button { grid-column:auto; }
+  .site-footer { align-items:flex-start; flex-direction:column; padding:35px 6%; }
+}
