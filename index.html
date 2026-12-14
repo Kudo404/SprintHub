@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint Hub | Running Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Soft colour blobs behind the glass -->
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ===== HEADER ===== -->
+<header class="topbar glass">
+  <a href="#home" class="brand">
+    <span class="brand-mark">S</span>
+    <span>
+      <span class="brand-name">SPRINT <em>HUB</em></span>
+      <span class="brand-tag">RUN FASTER. GO FURTHER.</span>
+    </span>
+  </a>
+
+  <form class="search" id="searchForm" role="search" autocomplete="off">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input type="search" id="search" placeholder="Search shoes or brands" aria-label="Search shoes or brands">
+    <button class="btn btn-primary" type="submit">SEARCH</button>
+    <div class="results" id="results" hidden></div>
+  </form>
+
+  <nav class="nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#brands">Brands</a>
+    <a href="#story">Our Story</a>
+    <a href="#help">Help</a>
+  </nav>
+
+  <div class="actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode" title="Light / dark">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn" id="ordersBtn" aria-label="Order history" title="Order history">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+    </button>
+    <button class="icon-btn" id="accountBtn" aria-label="Log in or sign up" title="Log in / Sign up">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span class="initial" id="initial" hidden></span>
+    </button>
+    <button class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+      <span class="badge" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero wrap" id="home">
+    <div class="hero-copy">
+      <h1>FIND<br>YOUR<br><em>FAST.</em></h1>
+      <p>The right shoes don't just move you forward. They change how far you think you can go.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">SHOP RUNNING SHOES <span>↗</span></a>
+        <a href="#brands" class="btn-link">EXPLORE BRANDS <span>→</span></a>
+      </div>
+      <div class="shipping glass">
+        <strong>FREE SHIPPING OVER ₱3,500</strong>
+        <small>Cash on delivery, GCash and Maya accepted.</small>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stage">
+      <div class="hero-panel glass" id="carousel" aria-roledescription="carousel" aria-label="Featured shoes">
+        <div class="slides" id="slides"></div>
+        <button class="arrow prev" id="prevBtn" aria-label="Previous shoe">‹</button>
+        <button class="arrow next" id="nextBtn" aria-label="Next shoe">›</button>
+      </div>
+      <div class="pace glass">PACE<br>YOUR<br>OWN WAY</div>
+      <div class="caption glass">THE EVERYDAY RUNNER</div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span>01 — PERFORMANCE</span>
+      <span>02 — COMFORT</span>
+      <span>03 — EVERYDAY MILES</span>
+      <a href="#brands">SCROLL TO EXPLORE ↓</a>
+    </div>
+  </section>
+
+  <!-- ===== BRAND MARQUEE ===== -->
+  <section class="brands glass" id="brands">
+    <span class="brands-label">FIND YOUR FIT</span>
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <section class="section wrap" id="shop">
+    <div class="section-head">
+      <h2>Running shoes</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <!-- ===== STORY ===== -->
+  <section class="section wrap" id="story">
+    <div class="story glass">
+      <h2>Our story</h2>
+      <p>Sprint Hub is for everyday runners. Whether it is your first 3K or your next marathon, we want you to find a pair that fits the way you move.</p>
+    </div>
+  </section>
+
+  <!-- ===== HELP ===== -->
+  <section class="section wrap" id="help">
+    <div class="section-head"><h2>Help</h2></div>
+    <div class="faq">
+      <details class="glass">
+        <summary>How do I pick my size?</summary>
+        <p>Measure your foot in centimetres late in the day, then compare it with the brand's size chart. Leave about a thumb's width in front of your longest toe.</p>
+      </details>
+      <details class="glass">
+        <summary>How can I pay?</summary>
+        <p>Cash on delivery, GCash or Maya.</p>
+      </details>
+      <details class="glass">
+        <summary>Is shipping free?</summary>
+        <p>Yes, on orders over ₱3,500.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Sprint Hub</footer>
+
+<!-- ===== PRODUCT DETAILS ===== -->
+<dialog id="detailDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div id="detail"></div>
+  </div>
+</dialog>
+
+<!-- ===== CART ===== -->
+<dialog id="cartDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3>Your cart <span class="muted" id="cartHeading"></span></h3>
+    <div id="cartItems"></div>
+    <p class="ship-note" id="shipNote"></p>
+    <div class="progress" id="shipBar"><span></span></div>
+    <div class="row"><span>Subtotal</span><strong id="cartSubtotal">₱0.00</strong></div>
+    <button class="btn btn-primary full" id="checkoutBtn">CHECKOUT</button>
+  </div>
+</dialog>
+
+<!-- ===== CHECKOUT ===== -->
+<dialog id="checkoutDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3>Complete purchase</h3>
+    <p class="muted" id="summaryItems"></p>
+    <form id="checkoutForm">
+      <label>Full name<input name="fullName" autocomplete="name" required></label>
+      <label>Delivery address<input name="address" autocomplete="street-address" required></label>
+      <label>Contact number<input name="contact" type="tel" placeholder="+63 912 345 6789" required></label>
+      <label>Payment method
+        <select name="payment">
+          <option>Cash on delivery</option>
+          <option>GCash</option>
+          <option>Maya</option>
+        </select>
+      </label>
+      <div class="row"><span>Shipping</span><span id="summaryShipping"></span></div>
+      <div class="row"><span>Total</span><strong id="summaryTotal"></strong></div>
+      <p class="form-error" id="checkoutError" role="alert"></p>
+      <button class="btn btn-primary full" type="submit" id="confirmBtn">CONFIRM PURCHASE</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===== LOG IN / SIGN UP ===== -->
+<dialog id="authDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3 id="authTitle">Log in</h3>
+    <p class="muted" id="authNote"></p>
+    <div class="tabs">
+      <button type="button" class="chip on" data-mode="login">Log in</button>
+      <button type="button" class="chip" data-mode="signup">Sign up</button>
+    </div>
+    <form id="authForm">
+      <label id="nameField" hidden>Full name<input name="name" autocomplete="name" disabled required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn btn-primary full" type="submit" id="authSubmit">LOG IN</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===== ACCOUNT ===== -->
+<dialog id="accountDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3>My account</h3>
+    <p><b id="accountName"></b><br><span class="muted" id="accountEmail"></span></p>
+    <a class="btn btn-glass full" id="adminBtn" href="admin.html" hidden>ADMIN DASHBOARD</a>
+    <button class="btn btn-glass full" id="downloadBtn">DOWNLOAD MY DATA (.JSON)</button>
+    <button class="btn btn-primary full" id="logoutBtn">LOG OUT</button>
+  </div>
+</dialog>
+
+<!-- ===== ORDERS ===== -->
+<dialog id="ordersDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3>Order history</h3>
+    <div id="ordersList"></div>
+  </div>
+</dialog>
+
+<!-- ===== TRACK ORDER ===== -->
+<dialog id="trackDialog">
+  <div class="modal glass">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h3>Track order</h3>
+    <div id="track"></div>
+  </div>
+</dialog>
+
+<!-- ===== "ARE YOU SURE?" ===== -->
+<dialog id="confirmDialog">
+  <div class="modal glass">
+    <h3 id="askTitle"></h3>
+    <p class="muted" id="askText"></p>
+    <div class="form-buttons">
+      <button type="button" class="btn btn-glass" data-close>GO BACK</button>
+      <button type="button" class="btn btn-primary" id="askYes"></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== ORDER CONFIRMATION ===== -->
+<dialog id="doneDialog">
+  <div class="modal glass done">
+    <span class="done-mark">✓</span>
+    <h3>Order confirmed!</h3>
+    <p id="doneText"></p>
+    <button type="button" class="btn btn-primary full" data-close>CONTINUE SHOPPING</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" popover="manual" aria-live="polite"></div>
+
+<script src="products.js"></script>
+<script src="function.js"></script>
+</body>
+</html>

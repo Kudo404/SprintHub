@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint Hub | Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar glass">
+    <div class="brand"><span class="brand-mark">S</span><span class="brand-name">SPRINT <em>HUB</em></span></div>
+    <nav>
+      <button type="button" data-tab="overview">Dashboard</button>
+      <button type="button" data-tab="orders">Orders</button>
+      <button type="button" data-tab="products">Products</button>
+      <button type="button" data-tab="customers">Customers</button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" target="_blank">View shop ↗</a>
+      <button type="button" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p class="muted">Signed in as <b id="adminName"></b></p>
+      </div>
+      <button type="button" class="chip" id="themeBtn">Light / Dark</button>
+    </header>
+    <div id="adminBody"></div>
+  </main>
+</div>
+
+<dialog id="confirmDialog">
+  <div class="modal glass">
+    <h3 id="askTitle"></h3>
+    <p class="muted" id="askText"></p>
+    <div class="form-buttons">
+      <button type="button" class="btn btn-glass" data-close>GO BACK</button>
+      <button type="button" class="btn btn-primary" id="askYes"></button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" popover="manual" aria-live="polite"></div>
+
+<script src="products.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
